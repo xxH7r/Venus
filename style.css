@@ -1,0 +1,222 @@
+/* ==========================================================================
+   Museum Theme & Minimal Aesthetics
+   ========================================================================== */
+
+:root {
+    --bg-main: #080808;
+    --label-bg: rgba(20, 20, 20, 0.8);
+    --label-border: rgba(255, 255, 255, 0.1);
+    
+    --text-primary: #ffffff;
+    --text-secondary: #cccccc;
+    --text-muted: #888888;
+    --accent-gold: #ffffff;
+    
+    --font-title: 'Inter', 'Microsoft YaHei', sans-serif;
+    --font-body: 'Inter', 'Microsoft YaHei', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #121212;
+    background: var(--bg-main);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   3D Canvas Wrapper
+   ========================================================================== */
+#canvas-container {
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    cursor: grab;
+}
+
+#canvas-container:active {
+    cursor: grabbing;
+}
+
+/* ==========================================================================
+   Loader Screen (Minimal Dark Style)
+   ========================================================================== */
+#loader-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #080808;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 1;
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.8s;
+}
+
+#loader-overlay.loader-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.loader-content {
+    text-align: center;
+    width: 80%;
+    max-width: 400px;
+}
+
+.loader-logo {
+    font-family: var(--font-title);
+    font-size: 2.2rem;
+    font-weight: 900;
+    letter-spacing: 0.15em;
+    margin-bottom: 0.6rem;
+    color: var(--text-primary);
+    text-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+/* 品牌特色斜线银铬金属渐变效果 */
+.logo-slash {
+    background: linear-gradient(135deg, #e0e0e0 0%, #ffffff 30%, #a0a0a0 70%, #3a3a3a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-style: italic;
+    font-weight: 900;
+    margin-right: 0.1em;
+}
+
+.loader-subtitle {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.1em;
+    margin-bottom: 2rem;
+    font-weight: 400;
+}
+
+.loader-bar-bg {
+    width: 100%;
+    height: 2px;
+    background: rgba(0, 0, 0, 0.06);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 0.8rem;
+}
+
+.loader-bar-fill {
+    width: 0%;
+    height: 100%;
+    background: #000000;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    transition: width 0.15s ease-out;
+}
+
+.loader-number {
+    font-family: monospace;
+    font-size: 1rem;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Museum Exhibition Label
+   ========================================================================== */
+#museum-label {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+    z-index: 10;
+    width: 320px;
+    
+    background: var(--label-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--label-border);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.06);
+    
+    opacity: 0;
+    transform: translateY(20px);
+    animation: slideUpLabel 1s 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideUpLabel {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.label-accent {
+    width: 35px;
+    height: 2px;
+    background: #000000;
+    margin-bottom: 12px;
+}
+
+.sculpture-title {
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.sculpture-original-title {
+    font-family: var(--font-title);
+    font-size: 0.76rem;
+    color: #555555;
+    letter-spacing: 0.08em;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.label-divider {
+    height: 1px;
+    background: rgba(0, 0, 0, 0.08);
+    margin-bottom: 16px;
+}
+
+.label-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.76rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+.label-key {
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Responsive Adaptations
+   ========================================================================== */
+@media (max-width: 480px) {
+    #museum-label {
+        bottom: 20px;
+        left: 20px;
+        width: calc(100% - 40px);
+        padding: 18px;
+    }
+    .sculpture-title {
+        font-size: 1.3rem;
+    }
+}

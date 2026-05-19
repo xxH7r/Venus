@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="518" height="405" viewBox="0 0 518 405" fill="none" role="img" aria-label="PROJECT Y/O metallic studio mark">
+  <title>PROJECT Y/O metallic studio mark</title>
+  <defs>
+    <linearGradient id="black-letter" x1="82" y1="84" x2="310" y2="341" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#030303"/>
+      <stop offset="0.42" stop-color="#101010"/>
+      <stop offset="1" stop-color="#000000"/>
+    </linearGradient>
+
+    <linearGradient id="chrome-o" x1="252" y1="226" x2="468" y2="226" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#626B70"/>
+      <stop offset="0.16" stop-color="#D5DBDE"/>
+      <stop offset="0.33" stop-color="#F7F8F8"/>
+      <stop offset="0.5" stop-color="#AEB7BC"/>
+      <stop offset="0.68" stop-color="#EEF1F2"/>
+      <stop offset="0.84" stop-color="#9AA4A9"/>
+      <stop offset="1" stop-color="#5C656A"/>
+    </linearGradient>
+
+    <linearGradient id="chrome-slash" x1="207" y1="342" x2="254" y2="287" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#596064"/>
+      <stop offset="0.22" stop-color="#CBD1D4"/>
+      <stop offset="0.4" stop-color="#FAFBFB"/>
+      <stop offset="0.58" stop-color="#AAB3B7"/>
+      <stop offset="0.78" stop-color="#E6EAEC"/>
+      <stop offset="1" stop-color="#4E565A"/>
+    </linearGradient>
+
+    <path id="o-ring" fill-rule="evenodd" clip-rule="evenodd" d="
+      M422.6 317.8
+      A111 111 0 1 1 446.2 295.8
+      L427.1 280.1
+      A86 86 0 1 0 403.5 302.1
+      Z"/>
+    <path id="slash-piece" d="M244 286H257L217 342H205Z"/>
+  </defs>
+
+  <g id="y-mark" fill="url(#black-letter)">
+    <path d="M82 84H113L198 184L185 203L82 84Z"/>
+    <path d="M279 84H310L205 203L192 184L279 84Z"/>
+    <path d="M184 184H206V314L184 341V184Z"/>
+  </g>
+
+  <g id="slash-mark">
+    <use href="#slash-piece" fill="url(#chrome-slash)"/>
+    <use href="#slash-piece" stroke="#F7F8F8" stroke-opacity="0.35" stroke-width="0.6"/>
+    <use href="#slash-piece" stroke="#3F474B" stroke-opacity="0.48" stroke-width="1"/>
+  </g>
+
+  <g id="o-mark">
+    <use href="#o-ring" fill="url(#chrome-o)"/>
+    <use href="#o-ring" stroke="#F8F9F9" stroke-opacity="0.32" stroke-width="0.75"/>
+    <use href="#o-ring" stroke="#3F474B" stroke-opacity="0.56" stroke-width="1.2"/>
+  </g>
+</svg>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>米洛斯的维纳斯 - 3D 数字艺术馆 (写实大理石)</title>
+    <meta name="description" content="高精度 3D 扫描还原《断臂的维纳斯》大理石雕像，配合博物馆级布光与写实石质感。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 3D 渲染画布容器 -->
+    <div id="canvas-container"></div>
+
+    <!-- 极简写实加载遮罩 -->
+    <div id="loader-overlay" class="loader-active">
+        <div class="loader-content">
+            <h1 class="loader-logo">PROJECT Y <span class="logo-slash">/</span> O</h1>
+            <p class="loader-subtitle">正在加载高精度写实大理石雕塑...</p>
+            <div class="loader-bar-bg">
+                <div id="loader-bar" class="loader-bar-fill"></div>
+            </div>
+            <div id="loader-percentage" class="loader-number">0%</div>
+        </div>
+    </div>
+
+    <!-- 博物馆展品标签 (Minimal Museum Label) -->
+    <article id="museum-label">
+        <div class="label-accent"></div>
+        <h1 class="sculpture-title">米洛斯的维纳斯</h1>
+        <p class="sculpture-original-title">Aphrodite of Milos (c. 100 BC)</p>
+        <div class="label-divider"></div>
+        <div class="label-details">
+            <p><span class="label-key">材质：</span>卡拉拉白大理石 (Carrara Marble)</p>
+            <p><span class="label-key">出处：</span>希腊米洛斯岛 (1820年出土)</p>
+            <p><span class="label-key">数据：</span>丹麦国家美术馆石膏像高精扫描</p>
+        </div>
+    </article>
+
+    <!-- 导入本地 Three.js 及其控制器和 STL 加载器 -->
+    <script src="js/three.min.js"></script>
+    <script src="js/OrbitControls.js"></script>
+    <script src="js/STLLoader.js"></script>
+    <script src="app.js?v=2.0"></script>
+</body>
+</html>
